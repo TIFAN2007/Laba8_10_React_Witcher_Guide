@@ -1,12 +1,14 @@
-# Источник обложек
+# Обложки книг
 
-Обложки взяты из каталога издательства Hachette Book Group / Orbit. Права на изображения принадлежат правообладателям книг.
+Все восемь изображений скачаны с официальных страниц русских изданий издательства АСТ. Названия на обложках — на русском языке; ссылки ведут на страницу соответствующего издания.
 
-- «Последнее желание» — [страница книги и обложка](https://www.hachettebookgroup.com/titles/andrzej-sapkowski/the-last-wish/9780316452465/)
-- «Меч Предназначения» — [страница книги и обложка](https://www.hachettebookgroup.com/titles/andrzej-sapkowski/sword-of-destiny/9780316452564/)
-- «Кровь эльфов» — [страница книги и обложка](https://www.hachettebookgroup.com/titles/andrzej-sapkowski/blood-of-elves/9780316452663/)
-- «Час Презрения» — [страница книги и обложка](https://www.hachettebookgroup.com/titles/andrzej-sapkowski/the-time-of-contempt/9780316452762/)
-- «Крещение огнём» — [страница книги и обложка](https://www.hachettebookgroup.com/titles/andrzej-sapkowski/baptism-of-fire/9780316452861/)
-- «Башня Ласточки» — [страница книги и обложка](https://www.hachettebookgroup.com/titles/andrzej-sapkowski/the-tower-of-swallows/9780316452960/)
-- «Владычица Озера» — [страница книги и обложка](https://www.hachettebookgroup.com/titles/andrzej-sapkowski/the-lady-of-the-lake/9780316453066/)
-- «Сезон гроз» — [страница книги и обложка](https://www.hachettebookgroup.com/titles/andrzej-sapkowski/season-of-storms/9780316453165/)
+- «Последнее желание» — ISBN 978-5-17-176761-7 — [АСТ](https://ast.ru/book/poslednee-zhelanie-891061/)
+- «Меч Предназначения» — ISBN 978-5-17-178260-3 — [АСТ](https://ast.ru/book/mech-prednaznacheniya-novaya-oblozhka-892466/)
+- «Кровь эльфов» — ISBN 978-5-17-179599-3 — [АСТ](https://ast.ru/book/krov-elfov-893396/)
+- «Час Презрения» — ISBN 978-5-17-179600-6 — [АСТ](https://ast.ru/book/chas-prezreniya-893397/)
+- «Крещение огнём» — ISBN 978-5-17-120373-3 — [АСТ](https://ast.ru/book/kreshchenie-ognem-848769/)
+- «Башня Ласточки» — [АСТ](https://ast.ru/book/bashnya-lastochki-113206/)
+- «Владычица Озера» — ISBN 978-5-17-126669-1 — [АСТ](https://ast.ru/book/vladychitsa-ozera-852158/)
+- «Сезон гроз» — ISBN 978-5-17-122144-7 — [АСТ](https://ast.ru/book/sezon-groz-850475/)
+
+Права на обложки принадлежат издателю и правообладателям книг.
