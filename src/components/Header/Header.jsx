@@ -10,6 +10,7 @@ const links = [
   { label: "Книги", href: "/books" },
   { label: "Порядок чтения", href: "/reading-order" },
   { label: "Об авторе", href: "/about" },
+  { label: "Контакты", href: "/contacts" },
 ];
 
 export default function Header() {
@@ -18,10 +19,10 @@ export default function Header() {
 
   return (
     <header className="site-header border-b border-stone-800">
-      <div className="site-header__inner container mx-auto flex items-center justify-between px-4 py-4 lg:px-8">
+      <div className="site-header__inner container mx-auto px-4 py-4 lg:px-8">
         <Logo />
         <button
-          className="site-header__burger rounded-lg border border-stone-700 p-2 text-stone-200 md:hidden"
+          className="site-header__burger rounded-lg border border-stone-700 p-2 text-stone-200 xl:hidden"
           type="button"
           aria-label={menuOpen ? "Закрыть меню" : "Открыть меню"}
           aria-expanded={menuOpen}
@@ -33,7 +34,7 @@ export default function Header() {
         </button>
         <div className={`site-header__menu ${menuOpen ? "is-open" : ""}`}>
           <Menu items={links} onNavigate={() => setMenuOpen(false)} />
-          <div className="site-header__account flex items-center gap-2">
+          <div className="site-header__account">
             <Button variant="quiet" onClick={() => setDialog("Регистрация")}><Icon name="user-plus" /> Регистрация</Button>
             <Button variant="outline" onClick={() => setDialog("Авторизация")}><Icon name="user" /> Авторизация</Button>
           </div>

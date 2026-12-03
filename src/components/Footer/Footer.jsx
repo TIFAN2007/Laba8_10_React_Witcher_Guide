@@ -5,6 +5,7 @@ const footerLinks = [
   ["Книги", "/books"],
   ["Порядок чтения", "/reading-order"],
   ["Об авторе", "/about"],
+  ["Контакты", "/contacts"],
 ];
 
 export default function Footer() {

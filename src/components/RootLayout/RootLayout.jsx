@@ -5,7 +5,7 @@ import Main from "../ui/Main.jsx";
 
 export default function RootLayout() {
   return (
-    <div className="min-h-screen bg-stone-950 text-stone-100">
+    <div className="app-shell">
       <Header />
       <Main><Outlet /></Main>
       <Footer />
