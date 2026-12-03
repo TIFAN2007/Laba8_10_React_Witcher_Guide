@@ -1,10 +1,10 @@
-import { Link } from "react-router";
 import { books } from "../../data/books.js";
 import Carousel from "../../components/Carousel/Carousel.jsx";
-import Section from "../../components/ui/Section.jsx";
-import Card from "../../components/ui/Card.jsx";
-import Avatar from "../../components/ui/Avatar.jsx";
-import Tooltip from "../../components/ui/Tooltip.jsx";
+import Section from "../../components/Section/Section.jsx";
+import Card from "../../components/Card/Card.jsx";
+import Avatar from "../../components/Avatar/Avatar.jsx";
+import Tooltip from "../../components/Tooltip/Tooltip.jsx";
+import Link from "../../components/Link/Link.jsx";
 
 const highlights = [
   { title: "Сначала — рассказы", meta: "Два сборника", image: books[0].cover, text: "«Последнее желание» и «Меч Предназначения» знакомят с Геральтом, Цири и правилами этого мира." },

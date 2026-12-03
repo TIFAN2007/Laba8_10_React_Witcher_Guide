@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import Button from "../ui/Button.jsx";
-import Icon from "../ui/Icon.jsx";
-import Image from "../ui/Image.jsx";
-import AppLink from "../ui/AppLink.jsx";
+import Button from "../Button/Button.jsx";
+import Icon from "../Icon/Icon.jsx";
+import Image from "../Image/Image.jsx";
+import Link from "../Link/Link.jsx";
 import "./Carousel.scss";
 
 export default function Carousel({ slides, interval = 6000 }) {
@@ -27,7 +27,7 @@ export default function Carousel({ slides, interval = 6000 }) {
       <p className="mt-1 text-stone-500">{slide.original} · {slide.kind}</p>
       <p className="mt-5 max-w-xl leading-7 text-stone-300">{slide.description}</p>
       <div className="mt-7 flex flex-wrap items-center gap-3">
-        <AppLink to="/books">Все книги <Icon name="arrow" /></AppLink>
+        <Link to="/books">Все книги <Icon name="arrow" /></Link>
         <div className="ml-auto flex gap-2">
           <Button aria-label="Предыдущая книга" onClick={() => move(-1)}>←</Button>
           <Button aria-label="Следующая книга" onClick={() => move(1)}>→</Button>

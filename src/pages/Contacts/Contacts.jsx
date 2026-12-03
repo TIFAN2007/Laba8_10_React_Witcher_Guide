@@ -1,6 +1,6 @@
 import { useState } from "react";
-import Section from "../../components/ui/Section.jsx";
-import Button from "../../components/ui/Button.jsx";
+import Section from "../../components/Section/Section.jsx";
+import Button from "../../components/Button/Button.jsx";
 import "./Contacts.scss";
 
 export default function Contacts() {

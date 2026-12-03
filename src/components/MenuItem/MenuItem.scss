@@ -1,0 +1,4 @@
+.menu-item {
+  &__link { display: inline-flex; align-items: center; min-height: 2.5rem; }
+  &__link[aria-current="page"] { color: #22d3ee; font-weight: 700; }
+}

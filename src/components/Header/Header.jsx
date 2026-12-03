@@ -1,8 +1,8 @@
 import { useState } from "react";
-import Logo from "../ui/Logo.jsx";
-import Menu from "../ui/Menu.jsx";
-import Button from "../ui/Button.jsx";
-import Icon from "../ui/Icon.jsx";
+import Logo from "../Logo/Logo.jsx";
+import Menu from "../Menu/Menu.jsx";
+import Button from "../Button/Button.jsx";
+import Icon from "../Icon/Icon.jsx";
 import "./Header.scss";
 
 const links = [

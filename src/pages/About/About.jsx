@@ -1,6 +1,6 @@
-import Section from "../../components/ui/Section.jsx";
-import Avatar from "../../components/ui/Avatar.jsx";
-import Text from "../../components/ui/Text.jsx";
+import Section from "../../components/Section/Section.jsx";
+import Avatar from "../../components/Avatar/Avatar.jsx";
+import Text from "../../components/Text/Text.jsx";
 
 export default function About() {
   return <div className="container mx-auto px-4 py-10 lg:px-8 lg:py-14">

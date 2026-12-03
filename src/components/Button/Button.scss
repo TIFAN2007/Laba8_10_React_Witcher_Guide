@@ -1,0 +1,15 @@
+.ui-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  border-radius: .6rem;
+  padding: .6rem 1rem;
+  font-size: .875rem;
+  font-weight: 600;
+  transition: color .18s, background-color .18s, border-color .18s;
+
+  &--outline { border: 1px solid #625e51; color: #e8e3d8; &:hover { border-color: #e8c986; color: #e8c986; } }
+  &--quiet { color: #d6d3d1; &:hover { background: #292524; color: #e8c986; } }
+  &--gold { background: #e8c986; color: #10110f; &:hover { background: #f0d7a5; } }
+}

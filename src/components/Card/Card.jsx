@@ -1,6 +1,6 @@
-import Image from "./Image.jsx";
-import Title from "./Title.jsx";
-import Text from "./Text.jsx";
+import Image from "../Image/Image.jsx";
+import Title from "../Title/Title.jsx";
+import Text from "../Text/Text.jsx";
 import "./Card.scss";
 
 export default function Card({ image, imageAlt, title, children, meta }) {

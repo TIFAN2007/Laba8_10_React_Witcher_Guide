@@ -1,3 +1,5 @@
+import "./Icon.scss";
+
 const icons = {
   user: <><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.5-3.1 3.2-5 7-5s6.5 1.9 7 5"/></>,
   "user-plus": <><circle cx="9" cy="8" r="3.5"/><path d="M2 20c.5-3.1 3.2-5 7-5s6.5 1.9 7 5M19 8v6m-3-3h6"/></>,
@@ -6,5 +8,5 @@ const icons = {
 };
 
 export default function Icon({ name, className = "size-4" }) {
-  return <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icons[name]}</svg>;
+  return <svg className={`ui-icon ${className}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icons[name]}</svg>;
 }

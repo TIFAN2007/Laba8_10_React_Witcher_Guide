@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
-import Section from "../../components/ui/Section.jsx";
-import Card from "../../components/ui/Card.jsx";
+import Section from "../../components/Section/Section.jsx";
+import Card from "../../components/Card/Card.jsx";
 import { books } from "../../data/books.js";
 
 export default function Books() {

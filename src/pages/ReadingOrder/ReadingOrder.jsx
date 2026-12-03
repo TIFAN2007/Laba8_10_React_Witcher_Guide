@@ -1,4 +1,4 @@
-import Section from "../../components/ui/Section.jsx";
+import Section from "../../components/Section/Section.jsx";
 import { books } from "../../data/books.js";
 
 export default function ReadingOrder() {
