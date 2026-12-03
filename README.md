@@ -31,3 +31,5 @@ npm run preview
 Страницы находятся в `src/pages`, данные каталога — в `src/data`. Tailwind подключён через `src/index.css`, общие и компонентные стили написаны на Sass.
 
 Обложки хранятся локально в `public/images/covers`; источник указан в `public/images/covers/SOURCES.md`.
+
+Короткие ответы на контрольные вопросы находятся в `docs/Ответы к защите.md`.
