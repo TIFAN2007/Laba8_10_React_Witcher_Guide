@@ -1,0 +1,23 @@
+.site-header {
+  position: relative;
+  z-index: 20;
+  background: rgba(16, 17, 15, .96);
+
+  &__menu { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 2rem; margin-left: 3rem; }
+  &__account button { white-space: nowrap; }
+  &__burger { display: grid; gap: 4px; }
+  &__burger span { width: 20px; height: 2px; background: currentColor; transition: transform .2s, opacity .2s; }
+  &__burger span:first-child.is-open { transform: translateY(6px) rotate(45deg); }
+  &__burger span:nth-child(2).is-open { opacity: 0; }
+  &__burger span:last-child.is-open { transform: translateY(-6px) rotate(-45deg); }
+  &__dialog-backdrop { position: fixed; inset: 0; display: grid; place-items: center; padding: 1rem; background: rgba(0,0,0,.72); }
+  &__dialog { position: relative; width: min(100%, 28rem); border: 1px solid #49433a; border-radius: 1rem; padding: 2rem; background: #191a17; box-shadow: 0 24px 80px #0009; }
+  &__dialog-close { position: absolute; top: .7rem; right: .9rem; color: #ccc; font-size: 1.6rem; }
+
+  @media (max-width: 767px) {
+    &__inner { flex-wrap: wrap; }
+    &__menu { position: absolute; top: 100%; right: 0; left: 0; display: grid; gap: 1rem; overflow: hidden; max-height: 0; margin-left: 0; padding: 0 1rem; border-bottom: 0 solid #292a26; background: #10110f; transition: max-height .25s ease, padding .25s ease; }
+    &__menu.is-open { max-height: 30rem; padding: 1rem; border-bottom-width: 1px; }
+    &__account { justify-content: flex-start; flex-wrap: wrap; }
+  }
+}

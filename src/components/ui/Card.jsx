@@ -1,0 +1,15 @@
+import Image from "./Image.jsx";
+import Title from "./Title.jsx";
+import Text from "./Text.jsx";
+import "./Card.scss";
+
+export default function Card({ image, imageAlt, title, children, meta }) {
+  return <article className="guide-card overflow-hidden rounded-2xl border border-stone-800 bg-stone-900/70 transition hover:-translate-y-1 hover:border-amber-300/40">
+    {image && <Image src={image} alt={imageAlt || ""} className="guide-card__image aspect-[16/10] w-full object-cover" />}
+    <div className="p-5 sm:p-6">
+      {meta && <p className="mb-2 text-xs font-semibold uppercase tracking-[.18em] text-amber-300">{meta}</p>}
+      <Title className="text-xl">{title}</Title>
+      <Text className="mt-3 text-sm">{children}</Text>
+    </div>
+  </article>;
+}
