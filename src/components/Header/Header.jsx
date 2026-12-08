@@ -3,7 +3,7 @@ import Logo from "../Logo/Logo.jsx";
 import Menu from "../Menu/Menu.jsx";
 import Button from "../Button/Button.jsx";
 import Icon from "../Icon/Icon.jsx";
-import { getCurrentUser, login, logout, register } from "../../auth/localAuth.js";
+import { getCurrentUser, login, logout, register, updateAccountName } from "../../auth/localAuth.js";
 import "./Header.scss";
 
 const links = [
@@ -20,7 +20,11 @@ export default function Header() {
   const [user, setUser] = useState(null);
   const [formError, setFormError] = useState("");
 
-  useEffect(() => setUser(getCurrentUser()), []);
+  useEffect(() => {
+    const savedUser = getCurrentUser();
+    setUser(savedUser);
+    if (savedUser && (!savedUser.firstName || !savedUser.lastName)) setDialog("profile");
+  }, []);
 
   function openDialog(mode) {
     setFormError("");
@@ -34,6 +38,18 @@ export default function Header() {
     const data = new FormData(form);
     const firstName = String(data.get("firstName") ?? "");
     const lastName = String(data.get("lastName") ?? "");
+
+    if (dialog === "profile") {
+      try {
+        setUser(updateAccountName(user.email, firstName, lastName));
+        setDialog("");
+        form.reset();
+      } catch (error) {
+        setFormError(error instanceof Error ? error.message : "Не удалось сохранить имя.");
+      }
+      return;
+    }
+
     const email = String(data.get("email") ?? "");
     const password = String(data.get("password") ?? "");
 
@@ -47,7 +63,7 @@ export default function Header() {
         ? await register(firstName, lastName, email, password)
         : await login(email, password);
       setUser(account);
-      setDialog("");
+      setDialog(account.firstName && account.lastName ? "" : "profile");
       form.reset();
     } catch (error) {
       setFormError(error instanceof Error ? error.message : "Не удалось выполнить операцию. Попробуйте ещё раз.");
@@ -79,9 +95,9 @@ export default function Header() {
           <div className="site-header__account">
             {user ? (
               <>
-                <span className="site-header__welcome" title={`${user.firstName ?? ""} ${user.lastName ?? ""}`.trim() || user.email}>
-                  {user.firstName && user.lastName ? `${user.firstName} ${user.lastName}` : user.email}
-                </span>
+                {user.firstName && user.lastName
+                  ? <span className="site-header__welcome" title={`${user.firstName} ${user.lastName}`}>{user.firstName} {user.lastName}</span>
+                  : <Button variant="quiet" onClick={() => openDialog("profile")}>Указать имя и фамилию</Button>}
                 <Button variant="outline" onClick={handleLogout}>Выйти</Button>
               </>
             ) : (
@@ -97,10 +113,16 @@ export default function Header() {
         <div className="site-header__dialog-backdrop" role="presentation" onClick={() => setDialog("")}>
           <section className="site-header__dialog" role="dialog" aria-modal="true" aria-labelledby="account-title" onClick={(event) => event.stopPropagation()}>
             <button type="button" className="site-header__dialog-close" aria-label="Закрыть" onClick={() => setDialog("")}>×</button>
-            <h2 id="account-title" className="text-2xl font-semibold">{dialog === "register" ? "Регистрация" : "Авторизация"}</h2>
-            <p className="site-header__dialog-copy">{dialog === "register" ? "Укажите имя и фамилию — они будут отображаться в шапке после входа." : "Введите данные аккаунта, сохранённого в этом браузере."}</p>
+            <h2 id="account-title" className="text-2xl font-semibold">{dialog === "register" ? "Регистрация" : dialog === "profile" ? "Ваше имя" : "Авторизация"}</h2>
+            <p className="site-header__dialog-copy">
+              {dialog === "register"
+                ? "Укажите имя и фамилию — они будут отображаться в шапке после входа."
+                : dialog === "profile"
+                  ? "Добавьте имя и фамилию, чтобы они отображались в шапке сайта."
+                  : "Введите данные аккаунта, сохранённого в этом браузере."}
+            </p>
             <form className="mt-5 grid gap-3" onSubmit={handleAccountSubmit}>
-              {dialog === "register" && <>
+              {(dialog === "register" || dialog === "profile") && <>
                 <label className="grid gap-1 text-sm text-stone-300" htmlFor="account-first-name">Имя
                   <input id="account-first-name" name="firstName" className="rounded-lg border border-stone-700 bg-stone-900 px-3 py-2 text-base text-stone-100" type="text" autoComplete="given-name" minLength={2} maxLength={50} required />
                 </label>
@@ -108,26 +130,30 @@ export default function Header() {
                   <input id="account-last-name" name="lastName" className="rounded-lg border border-stone-700 bg-stone-900 px-3 py-2 text-base text-stone-100" type="text" autoComplete="family-name" minLength={2} maxLength={50} required />
                 </label>
               </>}
-              <label className="grid gap-1 text-sm text-stone-300" htmlFor="account-email">Электронная почта
-                <input id="account-email" name="email" className="rounded-lg border border-stone-700 bg-stone-900 px-3 py-2 text-base text-stone-100" type="email" autoComplete="email" autoCapitalize="none" placeholder="reader@example.com" required />
-              </label>
-              <label className="grid gap-1 text-sm text-stone-300" htmlFor="account-password">Пароль
-                <input id="account-password" name="password" className="rounded-lg border border-stone-700 bg-stone-900 px-3 py-2 text-base text-stone-100" type="password" autoComplete={dialog === "register" ? "new-password" : "current-password"} minLength={8} required />
-              </label>
+              {(dialog === "register" || dialog === "login") && <>
+                <label className="grid gap-1 text-sm text-stone-300" htmlFor="account-email">Электронная почта
+                  <input id="account-email" name="email" className="rounded-lg border border-stone-700 bg-stone-900 px-3 py-2 text-base text-stone-100" type="email" autoComplete="email" autoCapitalize="none" placeholder="reader@example.com" required />
+                </label>
+                <label className="grid gap-1 text-sm text-stone-300" htmlFor="account-password">Пароль
+                  <input id="account-password" name="password" className="rounded-lg border border-stone-700 bg-stone-900 px-3 py-2 text-base text-stone-100" type="password" autoComplete={dialog === "register" ? "new-password" : "current-password"} minLength={8} required />
+                </label>
+              </>}
               {dialog === "register" && (
                 <label className="grid gap-1 text-sm text-stone-300" htmlFor="account-password-confirm">Повторите пароль
                   <input id="account-password-confirm" name="passwordConfirm" className="rounded-lg border border-stone-700 bg-stone-900 px-3 py-2 text-base text-stone-100" type="password" autoComplete="new-password" minLength={8} required />
                 </label>
               )}
               {formError && <p className="site-header__form-error" role="alert">{formError}</p>}
-              <Button type="submit" variant="gold">{dialog === "register" ? "Создать аккаунт" : "Войти"}</Button>
+              <Button type="submit" variant="gold">
+                {dialog === "register" ? "Создать аккаунт" : dialog === "profile" ? "Сохранить имя" : "Войти"}
+              </Button>
             </form>
-            <p className="site-header__switch-mode">
+            {dialog !== "profile" && <p className="site-header__switch-mode">
               {dialog === "register" ? "Уже есть аккаунт?" : "Впервые здесь?"}{" "}
               <button type="button" onClick={() => openDialog(dialog === "register" ? "login" : "register")}>
                 {dialog === "register" ? "Войти" : "Зарегистрироваться"}
               </button>
-            </p>
+            </p>}
           </section>
         </div>
       )}

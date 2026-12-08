@@ -94,6 +94,23 @@ export async function login(email, password) {
   return account;
 }
 
+export function updateAccountName(email, firstName, lastName) {
+  const normalizedFirstName = firstName.trim();
+  const normalizedLastName = lastName.trim();
+  if (!normalizedFirstName || !normalizedLastName) {
+    throw new Error("Укажите имя и фамилию.");
+  }
+
+  const accounts = readAccounts();
+  const index = accounts.findIndex((account) => account.email === email);
+  if (index === -1) throw new Error("Аккаунт не найден. Войдите снова.");
+
+  const updatedAccount = { ...accounts[index], firstName: normalizedFirstName, lastName: normalizedLastName };
+  accounts[index] = updatedAccount;
+  window.localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+  return updatedAccount;
+}
+
 export function logout() {
   window.localStorage.removeItem(SESSION_KEY);
 }
