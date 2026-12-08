@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Logo from "../Logo/Logo.jsx";
 import Menu from "../Menu/Menu.jsx";
 import Button from "../Button/Button.jsx";
 import Icon from "../Icon/Icon.jsx";
+import { getCurrentUser, login, logout, register } from "../../auth/localAuth.js";
 import "./Header.scss";
 
 const links = [
@@ -16,6 +17,45 @@ const links = [
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [dialog, setDialog] = useState("");
+  const [user, setUser] = useState(null);
+  const [formError, setFormError] = useState("");
+
+  useEffect(() => setUser(getCurrentUser()), []);
+
+  function openDialog(mode) {
+    setFormError("");
+    setDialog(mode);
+  }
+
+  async function handleAccountSubmit(event) {
+    event.preventDefault();
+    setFormError("");
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const email = String(data.get("email") ?? "");
+    const password = String(data.get("password") ?? "");
+
+    if (dialog === "register" && password !== data.get("passwordConfirm")) {
+      setFormError("Пароли не совпадают.");
+      return;
+    }
+
+    try {
+      const account = dialog === "register"
+        ? await register(email, password)
+        : await login(email, password);
+      setUser(account);
+      setDialog("");
+      form.reset();
+    } catch (error) {
+      setFormError(error instanceof Error ? error.message : "Не удалось выполнить операцию. Попробуйте ещё раз.");
+    }
+  }
+
+  function handleLogout() {
+    logout();
+    setUser(null);
+  }
 
   return (
     <header className="site-header border-b border-stone-800">
@@ -35,8 +75,17 @@ export default function Header() {
         <div className={`site-header__menu ${menuOpen ? "is-open" : ""}`}>
           <Menu items={links} onNavigate={() => setMenuOpen(false)} />
           <div className="site-header__account">
-            <Button variant="quiet" onClick={() => setDialog("Регистрация")}><Icon name="user-plus" /> Регистрация</Button>
-            <Button variant="outline" onClick={() => setDialog("Авторизация")}><Icon name="user" /> Авторизация</Button>
+            {user ? (
+              <>
+                <span className="site-header__welcome" title={user.email}>Вы вошли как {user.email}</span>
+                <Button variant="outline" onClick={handleLogout}>Выйти</Button>
+              </>
+            ) : (
+              <>
+                <Button variant="quiet" onClick={() => openDialog("register")}><Icon name="user-plus" /> Регистрация</Button>
+                <Button variant="outline" onClick={() => openDialog("login")}><Icon name="user" /> Авторизация</Button>
+              </>
+            )}
           </div>
         </div>
       </div>
@@ -44,11 +93,29 @@ export default function Header() {
         <div className="site-header__dialog-backdrop" role="presentation" onClick={() => setDialog("")}>
           <section className="site-header__dialog" role="dialog" aria-modal="true" aria-labelledby="account-title" onClick={(event) => event.stopPropagation()}>
             <button type="button" className="site-header__dialog-close" aria-label="Закрыть" onClick={() => setDialog("")}>×</button>
-            <h2 id="account-title" className="text-2xl font-semibold">{dialog}</h2>
-            <form className="mt-5 grid gap-3" onSubmit={(event) => { event.preventDefault(); setDialog(""); }}>
-              <label className="grid gap-1 text-sm text-stone-300">Электронная почта<input className="rounded-lg border border-stone-700 bg-stone-900 px-3 py-2 text-base text-stone-100" type="email" placeholder="reader@example.com" required /></label>
-              <Button type="submit" variant="gold">Продолжить</Button>
+            <h2 id="account-title" className="text-2xl font-semibold">{dialog === "register" ? "Регистрация" : "Авторизация"}</h2>
+            <p className="site-header__dialog-copy">{dialog === "register" ? "Аккаунт будет сохранён в этом браузере." : "Введите данные аккаунта, сохранённого в этом браузере."}</p>
+            <form className="mt-5 grid gap-3" onSubmit={handleAccountSubmit}>
+              <label className="grid gap-1 text-sm text-stone-300" htmlFor="account-email">Электронная почта
+                <input id="account-email" name="email" className="rounded-lg border border-stone-700 bg-stone-900 px-3 py-2 text-base text-stone-100" type="email" autoComplete="email" autoCapitalize="none" placeholder="reader@example.com" required />
+              </label>
+              <label className="grid gap-1 text-sm text-stone-300" htmlFor="account-password">Пароль
+                <input id="account-password" name="password" className="rounded-lg border border-stone-700 bg-stone-900 px-3 py-2 text-base text-stone-100" type="password" autoComplete={dialog === "register" ? "new-password" : "current-password"} minLength={8} required />
+              </label>
+              {dialog === "register" && (
+                <label className="grid gap-1 text-sm text-stone-300" htmlFor="account-password-confirm">Повторите пароль
+                  <input id="account-password-confirm" name="passwordConfirm" className="rounded-lg border border-stone-700 bg-stone-900 px-3 py-2 text-base text-stone-100" type="password" autoComplete="new-password" minLength={8} required />
+                </label>
+              )}
+              {formError && <p className="site-header__form-error" role="alert">{formError}</p>}
+              <Button type="submit" variant="gold">{dialog === "register" ? "Создать аккаунт" : "Войти"}</Button>
             </form>
+            <p className="site-header__switch-mode">
+              {dialog === "register" ? "Уже есть аккаунт?" : "Впервые здесь?"}{" "}
+              <button type="button" onClick={() => openDialog(dialog === "register" ? "login" : "register")}>
+                {dialog === "register" ? "Войти" : "Зарегистрироваться"}
+              </button>
+            </p>
           </section>
         </div>
       )}

@@ -1,0 +1,88 @@
+const ACCOUNTS_KEY = "witcher-guide:accounts";
+const SESSION_KEY = "witcher-guide:session";
+const HASH_ITERATIONS = 150_000;
+
+function readAccounts() {
+  const saved = window.localStorage.getItem(ACCOUNTS_KEY);
+  if (!saved) return [];
+
+  try {
+    const accounts = JSON.parse(saved);
+    if (!Array.isArray(accounts)) throw new Error("invalid-data");
+    return accounts;
+  } catch {
+    throw new Error("Не удалось прочитать данные аккаунтов в этом браузере.");
+  }
+}
+
+function toHex(bytes) {
+  return [...new Uint8Array(bytes)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+function randomSalt() {
+  if (!window.crypto?.getRandomValues || !window.crypto?.subtle) {
+    throw new Error("Для безопасного входа откройте сайт через localhost или HTTPS.");
+  }
+
+  return toHex(window.crypto.getRandomValues(new Uint8Array(16)));
+}
+
+async function hashPassword(password, salt) {
+  if (!window.crypto?.subtle) {
+    throw new Error("Для безопасного входа откройте сайт через localhost или HTTPS.");
+  }
+
+  const key = await window.crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(password),
+    "PBKDF2",
+    false,
+    ["deriveBits"],
+  );
+  const result = await window.crypto.subtle.deriveBits(
+    { name: "PBKDF2", salt: new TextEncoder().encode(salt), iterations: HASH_ITERATIONS, hash: "SHA-256" },
+    key,
+    256,
+  );
+  return toHex(result);
+}
+
+export function getCurrentUser() {
+  try {
+    const email = window.localStorage.getItem(SESSION_KEY);
+    if (!email) return null;
+    return readAccounts().find((account) => account.email === email) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export async function register(email, password) {
+  const normalizedEmail = email.trim().toLowerCase();
+  const accounts = readAccounts();
+  if (accounts.some((account) => account.email === normalizedEmail)) {
+    throw new Error("Аккаунт с такой почтой уже существует. Войдите в него.");
+  }
+
+  const salt = randomSalt();
+  const account = { email: normalizedEmail, salt, passwordHash: await hashPassword(password, salt) };
+  window.localStorage.setItem(ACCOUNTS_KEY, JSON.stringify([...accounts, account]));
+  window.localStorage.setItem(SESSION_KEY, normalizedEmail);
+  return account;
+}
+
+export async function login(email, password) {
+  const normalizedEmail = email.trim().toLowerCase();
+  const account = readAccounts().find((item) => item.email === normalizedEmail);
+  if (!account) throw new Error("Неверная почта или пароль.");
+
+  const passwordHash = await hashPassword(password, account.salt);
+  if (passwordHash !== account.passwordHash) throw new Error("Неверная почта или пароль.");
+
+  window.localStorage.setItem(SESSION_KEY, normalizedEmail);
+  return account;
+}
+
+export function logout() {
+  window.localStorage.removeItem(SESSION_KEY);
+}

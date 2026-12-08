@@ -8,14 +8,19 @@
   &__menu > nav { position: absolute; left: 50%; transform: translateX(-50%); }
   &__account { display: flex; align-items: center; gap: .5rem; }
   &__account button { white-space: nowrap; }
+  &__welcome { max-width: 13rem; overflow: hidden; color: #d6d3d1; font-size: .8rem; text-overflow: ellipsis; white-space: nowrap; }
   &__burger { display: none; gap: 4px; }
   &__burger span { width: 20px; height: 2px; background: currentColor; transition: transform .2s, opacity .2s; }
   &__burger span:first-child.is-open { transform: translateY(6px) rotate(45deg); }
   &__burger span:nth-child(2).is-open { opacity: 0; }
   &__burger span:last-child.is-open { transform: translateY(-6px) rotate(-45deg); }
   &__dialog-backdrop { position: fixed; inset: 0; display: grid; place-items: center; padding: 1rem; background: rgba(0,0,0,.72); }
-  &__dialog { position: relative; width: min(100%, 28rem); border: 1px solid #49433a; border-radius: 1rem; padding: 2rem; background: #191a17; box-shadow: 0 24px 80px #0009; }
+  &__dialog { position: relative; width: min(100%, 28rem); max-height: calc(100vh - 2rem); overflow-y: auto; border: 1px solid #49433a; border-radius: 1rem; padding: 2rem; background: #191a17; box-shadow: 0 24px 80px #0009; }
+  &__dialog-copy { margin-top: .5rem; color: #aaa69c; font-size: .9rem; line-height: 1.5; }
   &__dialog-close { position: absolute; top: .7rem; right: .9rem; color: #ccc; font-size: 1.6rem; }
+  &__form-error { border-radius: .5rem; background: #4a211c; padding: .65rem .8rem; color: #ffd1c9; font-size: .875rem; }
+  &__switch-mode { margin-top: 1rem; color: #aaa69c; font-size: .875rem; text-align: center; }
+  &__switch-mode button { color: #e8c986; text-decoration: underline; text-underline-offset: 3px; }
 
   @media (max-width: 1279px) {
     &__inner { flex-wrap: wrap; }
