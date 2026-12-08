@@ -1,15 +1,47 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Section from "../../components/Section/Section.jsx";
 import Button from "../../components/Button/Button.jsx";
+import { getCurrentUser } from "../../auth/localAuth.js";
 import "./Contacts.scss";
+
+const MESSAGES_KEY = "witcher-guide:messages";
 
 export default function Contacts() {
   const [sent, setSent] = useState(false);
+  const [user, setUser] = useState(null);
+  const [formError, setFormError] = useState("");
+
+  useEffect(() => setUser(getCurrentUser()), []);
 
   function handleSubmit(event) {
     event.preventDefault();
-    setSent(true);
-    event.currentTarget.reset();
+    setSent(false);
+    setFormError("");
+
+    const currentUser = getCurrentUser();
+    setUser(currentUser);
+    if (!currentUser) {
+      setFormError("Войдите в аккаунт, чтобы отправитель подставился автоматически.");
+      return;
+    }
+
+    const form = event.currentTarget;
+    const message = String(new FormData(form).get("message") ?? "").trim();
+    try {
+      const savedMessages = JSON.parse(window.localStorage.getItem(MESSAGES_KEY) || "[]");
+      if (!Array.isArray(savedMessages)) throw new Error("invalid-data");
+      savedMessages.push({
+        name: [currentUser.firstName, currentUser.lastName].filter(Boolean).join(" "),
+        email: currentUser.email,
+        message,
+        createdAt: new Date().toISOString(),
+      });
+      window.localStorage.setItem(MESSAGES_KEY, JSON.stringify(savedMessages));
+      setSent(true);
+      form.reset();
+    } catch {
+      setFormError("Не удалось сохранить сообщение в этом браузере.");
+    }
   }
 
   return (
@@ -19,17 +51,21 @@ export default function Contacts() {
       </Section>
       <section className="contacts-page__panel mt-8 grid gap-8 rounded-2xl border border-stone-800 bg-stone-900/60 p-5 sm:p-8 lg:grid-cols-[1fr_.7fr]" aria-label="Форма обратной связи">
         <form className="grid gap-4" onSubmit={handleSubmit}>
-          <label className="grid gap-2 text-sm text-stone-300" htmlFor="contact-name">Имя
-            <input id="contact-name" name="name" autoComplete="name" required className="rounded-lg border border-stone-700 bg-stone-950 px-4 py-3 text-stone-100 outline-none focus:border-amber-300" />
-          </label>
-          <label className="grid gap-2 text-sm text-stone-300" htmlFor="contact-email">Электронная почта
-            <input id="contact-email" name="email" type="email" autoComplete="email" required className="rounded-lg border border-stone-700 bg-stone-950 px-4 py-3 text-stone-100 outline-none focus:border-amber-300" />
-          </label>
+          {user ? (
+            <div className="contacts-page__sender rounded-lg border border-stone-800 bg-stone-950/60 p-4">
+              <p className="text-xs uppercase tracking-wider text-stone-500">Отправитель</p>
+              <p className="mt-1 font-medium text-stone-100">{[user.firstName, user.lastName].filter(Boolean).join(" ") || "Имя не указано"}</p>
+              <p className="text-sm text-stone-400">{user.email}</p>
+            </div>
+          ) : (
+            <p className="rounded-lg border border-stone-800 p-4 text-sm text-stone-400">Войдите в аккаунт — имя и почта будут подставлены автоматически.</p>
+          )}
           <label className="grid gap-2 text-sm text-stone-300" htmlFor="contact-message">Сообщение
             <textarea id="contact-message" name="message" rows="5" required className="resize-y rounded-lg border border-stone-700 bg-stone-950 px-4 py-3 text-stone-100 outline-none focus:border-amber-300" />
           </label>
           <Button type="submit" variant="gold" className="justify-self-start">Отправить</Button>
-          <p className="text-sm text-emerald-300" aria-live="polite">{sent ? "Спасибо за сообщение!" : ""}</p>
+          <p className="text-sm text-emerald-300" aria-live="polite">{sent ? "Сообщение сохранено в этом браузере." : ""}</p>
+          {formError && <p className="text-sm text-rose-300" role="alert">{formError}</p>}
         </form>
         <aside className="contacts-page__note rounded-xl border border-stone-800 p-5 sm:p-6">
           <h2 className="text-lg font-semibold text-stone-100">О путеводителе</h2>
