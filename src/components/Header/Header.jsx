@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Logo from "../Logo/Logo.jsx";
 import Menu from "../Menu/Menu.jsx";
 import Button from "../Button/Button.jsx";
@@ -19,12 +19,33 @@ export default function Header() {
   const [dialog, setDialog] = useState("");
   const [user, setUser] = useState(null);
   const [formError, setFormError] = useState("");
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const profileRef = useRef(null);
 
   useEffect(() => {
     const savedUser = getCurrentUser();
     setUser(savedUser);
     if (savedUser && (!savedUser.firstName || !savedUser.lastName)) setDialog("profile");
   }, []);
+
+  useEffect(() => {
+    if (!accountMenuOpen) return undefined;
+
+    function closeOnOutsideClick(event) {
+      if (!profileRef.current?.contains(event.target)) setAccountMenuOpen(false);
+    }
+
+    function closeOnEscape(event) {
+      if (event.key === "Escape") setAccountMenuOpen(false);
+    }
+
+    document.addEventListener("pointerdown", closeOnOutsideClick);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutsideClick);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [accountMenuOpen]);
 
   function openDialog(mode) {
     setFormError("");
@@ -73,10 +94,12 @@ export default function Header() {
   function handleLogout() {
     logout();
     setUser(null);
+    setAccountMenuOpen(false);
   }
 
   function handleDeleteAccount() {
     setFormError("");
+    setAccountMenuOpen(false);
     try {
       deleteAccount(user.email);
       setUser(null);
@@ -107,10 +130,23 @@ export default function Header() {
             {user ? (
               <>
                 {user.firstName && user.lastName
-                  ? <span className="site-header__welcome" title={`${user.firstName} ${user.lastName}`}>{user.firstName} {user.lastName}</span>
+                  ? <div className="site-header__profile" ref={profileRef}>
+                    <button
+                      className="site-header__profile-trigger"
+                      type="button"
+                      aria-haspopup="menu"
+                      aria-expanded={accountMenuOpen}
+                      onClick={() => setAccountMenuOpen((open) => !open)}
+                    >
+                      {user.firstName} {user.lastName}
+                      <span className={`site-header__profile-chevron ${accountMenuOpen ? "is-open" : ""}`} aria-hidden="true">⌄</span>
+                    </button>
+                    {accountMenuOpen && <div className="site-header__profile-menu" role="menu">
+                      <button type="button" role="menuitem" onClick={handleLogout}>Выйти из аккаунта</button>
+                      <button type="button" role="menuitem" onClick={() => { setAccountMenuOpen(false); openDialog("delete"); }}>Удалить аккаунт</button>
+                    </div>}
+                  </div>
                   : <Button variant="quiet" onClick={() => openDialog("profile")}>Указать имя и фамилию</Button>}
-                <Button variant="outline" onClick={handleLogout}>Выйти</Button>
-                <Button variant="danger" onClick={() => openDialog("delete")}>Удалить аккаунт</Button>
               </>
             ) : (
               <>
