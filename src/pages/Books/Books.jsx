@@ -12,7 +12,7 @@ export default function Books() {
   }), [filter, query]);
 
   return <div className="container mx-auto px-4 py-10 lg:px-8 lg:py-14">
-    <Section eyebrow="Каталог цикла" title="Книги о ведьмаке" className="max-w-3xl">
+    <Section eyebrow="Каталог цикла" title="Книги о ведьмаке" titleAs="h1" className="max-w-3xl">
       <p className="max-w-2xl leading-7 text-stone-400">Два сборника рассказов, пять романов основной саги и отдельная история о Геральте. Выберите книгу, чтобы увидеть короткое описание.</p>
     </Section>
     <form className="mt-8 grid gap-3 rounded-2xl border border-stone-800 bg-stone-900/60 p-4 sm:grid-cols-[1fr_auto]" onSubmit={(event) => event.preventDefault()} role="search">

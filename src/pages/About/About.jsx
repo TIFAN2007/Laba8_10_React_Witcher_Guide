@@ -4,7 +4,7 @@ import Text from "../../components/Text/Text.jsx";
 
 export default function About() {
   return <div className="container mx-auto px-4 py-10 lg:px-8 lg:py-14">
-    <Section eyebrow="Создатель цикла" title="Анджей Сапковский" className="max-w-3xl">
+    <Section eyebrow="Создатель цикла" title="Анджей Сапковский" titleAs="h1" className="max-w-3xl">
       <p className="leading-7 text-stone-400">Польский писатель, автор фэнтезийного цикла о ведьмаке Геральте из Ривии. Книги соединяют славянские мотивы, сказочные сюжеты, юмор и размышления о выборе.</p>
     </Section>
     <article className="mt-10 grid gap-8 rounded-2xl border border-stone-800 bg-stone-900/60 p-6 sm:grid-cols-[auto_1fr] sm:p-9">

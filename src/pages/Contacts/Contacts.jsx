@@ -14,7 +14,7 @@ export default function Contacts() {
 
   return (
     <div className="contacts-page container mx-auto px-4 py-10 lg:px-8 lg:py-14">
-      <Section eyebrow="На связи" title="Контакты" className="max-w-3xl">
+      <Section eyebrow="На связи" title="Контакты" titleAs="h1" className="max-w-3xl">
         <p className="leading-7 text-stone-400">Есть дополнение к путеводителю или хотите поделиться впечатлением о книгах? Оставьте сообщение.</p>
       </Section>
       <section className="contacts-page__panel mt-8 grid gap-8 rounded-2xl border border-stone-800 bg-stone-900/60 p-5 sm:p-8 lg:grid-cols-[1fr_.7fr]" aria-label="Форма обратной связи">

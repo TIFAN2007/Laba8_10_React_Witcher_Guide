@@ -8,7 +8,7 @@ export default function ReadingOrder() {
     { title: "Отдельный роман", text: "«Сезон гроз» рассказывает самостоятельное приключение. Для первого знакомства с циклом его удобно оставить после основной саги.", books: books.slice(7) },
   ];
   return <div className="container mx-auto px-4 py-10 lg:px-8 lg:py-14">
-    <Section eyebrow="Маршрут чтения" title="В каком порядке читать книги" className="max-w-3xl">
+    <Section eyebrow="Маршрут чтения" title="В каком порядке читать книги" titleAs="h1" className="max-w-3xl">
       <p className="leading-7 text-stone-400">Порядок помогает сначала познакомиться с героями в рассказах, затем пройти основную историю и в конце вернуться к отдельному приключению.</p>
     </Section>
     <ol className="mt-10 grid gap-5">{stages.map((stage, index) => <li key={stage.title} className="grid gap-5 rounded-2xl border border-stone-800 bg-stone-900/50 p-5 sm:grid-cols-[4rem_1fr] sm:p-7">
