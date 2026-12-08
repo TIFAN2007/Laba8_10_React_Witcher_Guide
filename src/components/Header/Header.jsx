@@ -45,7 +45,6 @@ export default function Header() {
           <section className="site-header__dialog" role="dialog" aria-modal="true" aria-labelledby="account-title" onClick={(event) => event.stopPropagation()}>
             <button type="button" className="site-header__dialog-close" aria-label="Закрыть" onClick={() => setDialog("")}>×</button>
             <h2 id="account-title" className="text-2xl font-semibold">{dialog}</h2>
-            <p className="mt-2 text-stone-400">Сохранение списка чтения появится в следующих версиях путеводителя.</p>
             <form className="mt-5 grid gap-3" onSubmit={(event) => { event.preventDefault(); setDialog(""); }}>
               <label className="grid gap-1 text-sm text-stone-300">Электронная почта<input className="rounded-lg border border-stone-700 bg-stone-900 px-3 py-2 text-base text-stone-100" type="email" placeholder="reader@example.com" required /></label>
               <Button type="submit" variant="gold">Продолжить</Button>

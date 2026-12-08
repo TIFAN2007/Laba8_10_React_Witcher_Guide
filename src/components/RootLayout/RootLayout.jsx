@@ -6,7 +6,7 @@ import "./RootLayout.scss";
 
 export default function RootLayout() {
   return (
-    <div className="root-layout app-shell">
+    <div className="root-layout app-shell min-h-screen flex flex-col">
       <Header />
       <Main><Outlet /></Main>
       <Footer />

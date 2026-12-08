@@ -29,11 +29,11 @@ export default function Contacts() {
             <textarea id="contact-message" name="message" rows="5" required className="resize-y rounded-lg border border-stone-700 bg-stone-950 px-4 py-3 text-stone-100 outline-none focus:border-amber-300" />
           </label>
           <Button type="submit" variant="gold" className="justify-self-start">Отправить</Button>
-          <p className="text-sm text-emerald-300" aria-live="polite">{sent ? "Спасибо! Сообщение сохранено в этой странице." : ""}</p>
+          <p className="text-sm text-emerald-300" aria-live="polite">{sent ? "Спасибо за сообщение!" : ""}</p>
         </form>
         <aside className="contacts-page__note rounded-xl border border-stone-800 p-5 sm:p-6">
           <h2 className="text-lg font-semibold text-stone-100">О путеводителе</h2>
-          <p className="mt-3 text-sm leading-6 text-stone-400">Это фанатский проект для читателей книг о ведьмаке. Форма демонстрационная: сообщение показывается на странице и никуда не отправляется.</p>
+          <p className="mt-3 text-sm leading-6 text-stone-400">Путеводитель собрал краткие описания книг, порядок чтения и обложки русских изданий. Выберите раздел в меню, чтобы начать знакомство с циклом.</p>
         </aside>
       </section>
     </div>
