@@ -3,7 +3,7 @@ import Logo from "../Logo/Logo.jsx";
 import Menu from "../Menu/Menu.jsx";
 import Button from "../Button/Button.jsx";
 import Icon from "../Icon/Icon.jsx";
-import { getCurrentUser, login, logout, register, updateAccountName } from "../../auth/localAuth.js";
+import { deleteAccount, getCurrentUser, login, logout, register, updateAccountName } from "../../auth/localAuth.js";
 import "./Header.scss";
 
 const links = [
@@ -75,6 +75,17 @@ export default function Header() {
     setUser(null);
   }
 
+  function handleDeleteAccount() {
+    setFormError("");
+    try {
+      deleteAccount(user.email);
+      setUser(null);
+      setDialog("");
+    } catch (error) {
+      setFormError(error instanceof Error ? error.message : "Не удалось удалить аккаунт.");
+    }
+  }
+
   return (
     <header className="site-header border-b border-stone-800">
       <div className="site-header__inner container mx-auto px-4 py-4 lg:px-8">
@@ -99,6 +110,7 @@ export default function Header() {
                   ? <span className="site-header__welcome" title={`${user.firstName} ${user.lastName}`}>{user.firstName} {user.lastName}</span>
                   : <Button variant="quiet" onClick={() => openDialog("profile")}>Указать имя и фамилию</Button>}
                 <Button variant="outline" onClick={handleLogout}>Выйти</Button>
+                <Button variant="danger" onClick={() => openDialog("delete")}>Удалить аккаунт</Button>
               </>
             ) : (
               <>
@@ -113,15 +125,25 @@ export default function Header() {
         <div className="site-header__dialog-backdrop" role="presentation" onClick={() => setDialog("")}>
           <section className="site-header__dialog" role="dialog" aria-modal="true" aria-labelledby="account-title" onClick={(event) => event.stopPropagation()}>
             <button type="button" className="site-header__dialog-close" aria-label="Закрыть" onClick={() => setDialog("")}>×</button>
-            <h2 id="account-title" className="text-2xl font-semibold">{dialog === "register" ? "Регистрация" : dialog === "profile" ? "Ваше имя" : "Авторизация"}</h2>
+            <h2 id="account-title" className="text-2xl font-semibold">
+              {dialog === "register" ? "Регистрация" : dialog === "profile" ? "Ваше имя" : dialog === "delete" ? "Удалить аккаунт?" : "Авторизация"}
+            </h2>
             <p className="site-header__dialog-copy">
               {dialog === "register"
                 ? "Укажите имя и фамилию — они будут отображаться в шапке после входа."
                 : dialog === "profile"
                   ? "Добавьте имя и фамилию, чтобы они отображались в шапке сайта."
-                  : "Введите данные аккаунта, сохранённого в этом браузере."}
+                  : dialog === "delete"
+                    ? "Аккаунт и сохранённые в нём данные будут удалены из этого браузера. Это действие нельзя отменить."
+                    : "Введите данные аккаунта, сохранённого в этом браузере."}
             </p>
-            <form className="mt-5 grid gap-3" onSubmit={handleAccountSubmit}>
+            {dialog === "delete" ? (
+              <div className="mt-5 flex flex-wrap justify-end gap-2">
+                {formError && <p className="site-header__form-error w-full" role="alert">{formError}</p>}
+                <Button variant="quiet" onClick={() => setDialog("")}>Отмена</Button>
+                <Button variant="danger" onClick={handleDeleteAccount}>Удалить аккаунт</Button>
+              </div>
+            ) : <form className="mt-5 grid gap-3" onSubmit={handleAccountSubmit}>
               {(dialog === "register" || dialog === "profile") && <>
                 <label className="grid gap-1 text-sm text-stone-300" htmlFor="account-first-name">Имя
                   <input id="account-first-name" name="firstName" className="rounded-lg border border-stone-700 bg-stone-900 px-3 py-2 text-base text-stone-100" type="text" autoComplete="given-name" minLength={2} maxLength={50} required />
@@ -147,8 +169,8 @@ export default function Header() {
               <Button type="submit" variant="gold">
                 {dialog === "register" ? "Создать аккаунт" : dialog === "profile" ? "Сохранить имя" : "Войти"}
               </Button>
-            </form>
-            {dialog !== "profile" && <p className="site-header__switch-mode">
+            </form>}
+            {dialog !== "profile" && dialog !== "delete" && <p className="site-header__switch-mode">
               {dialog === "register" ? "Уже есть аккаунт?" : "Впервые здесь?"}{" "}
               <button type="button" onClick={() => openDialog(dialog === "register" ? "login" : "register")}>
                 {dialog === "register" ? "Войти" : "Зарегистрироваться"}

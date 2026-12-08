@@ -12,4 +12,5 @@
   &--outline { border: 1px solid #625e51; color: #e8e3d8; &:hover { border-color: #e8c986; color: #e8c986; } }
   &--quiet { color: #d6d3d1; &:hover { background: #292524; color: #e8c986; } }
   &--gold { background: #e8c986; color: #10110f; &:hover { background: #f0d7a5; } }
+  &--danger { border: 1px solid #8e3e37; color: #f0aaa2; &:hover { border-color: #d16b60; background: #3a211f; color: #ffd1ca; } }
 }

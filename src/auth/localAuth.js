@@ -114,3 +114,14 @@ export function updateAccountName(email, firstName, lastName) {
 export function logout() {
   window.localStorage.removeItem(SESSION_KEY);
 }
+
+export function deleteAccount(email) {
+  const accounts = readAccounts();
+  const remainingAccounts = accounts.filter((account) => account.email !== email);
+  if (remainingAccounts.length === accounts.length) throw new Error("Аккаунт не найден.");
+
+  window.localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(remainingAccounts));
+  if (window.localStorage.getItem(SESSION_KEY) === email) {
+    window.localStorage.removeItem(SESSION_KEY);
+  }
+}
