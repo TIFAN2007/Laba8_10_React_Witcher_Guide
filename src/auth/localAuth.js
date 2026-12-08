@@ -57,15 +57,26 @@ export function getCurrentUser() {
   }
 }
 
-export async function register(email, password) {
+export async function register(firstName, lastName, email, password) {
+  const normalizedFirstName = firstName.trim();
+  const normalizedLastName = lastName.trim();
   const normalizedEmail = email.trim().toLowerCase();
+  if (!normalizedFirstName || !normalizedLastName) {
+    throw new Error("Укажите имя и фамилию.");
+  }
   const accounts = readAccounts();
   if (accounts.some((account) => account.email === normalizedEmail)) {
     throw new Error("Аккаунт с такой почтой уже существует. Войдите в него.");
   }
 
   const salt = randomSalt();
-  const account = { email: normalizedEmail, salt, passwordHash: await hashPassword(password, salt) };
+  const account = {
+    firstName: normalizedFirstName,
+    lastName: normalizedLastName,
+    email: normalizedEmail,
+    salt,
+    passwordHash: await hashPassword(password, salt),
+  };
   window.localStorage.setItem(ACCOUNTS_KEY, JSON.stringify([...accounts, account]));
   window.localStorage.setItem(SESSION_KEY, normalizedEmail);
   return account;

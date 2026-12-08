@@ -32,6 +32,8 @@ export default function Header() {
     setFormError("");
     const form = event.currentTarget;
     const data = new FormData(form);
+    const firstName = String(data.get("firstName") ?? "");
+    const lastName = String(data.get("lastName") ?? "");
     const email = String(data.get("email") ?? "");
     const password = String(data.get("password") ?? "");
 
@@ -42,7 +44,7 @@ export default function Header() {
 
     try {
       const account = dialog === "register"
-        ? await register(email, password)
+        ? await register(firstName, lastName, email, password)
         : await login(email, password);
       setUser(account);
       setDialog("");
@@ -77,7 +79,9 @@ export default function Header() {
           <div className="site-header__account">
             {user ? (
               <>
-                <span className="site-header__welcome" title={user.email}>Вы вошли как {user.email}</span>
+                <span className="site-header__welcome" title={`${user.firstName ?? ""} ${user.lastName ?? ""}`.trim() || user.email}>
+                  {user.firstName && user.lastName ? `${user.firstName} ${user.lastName}` : user.email}
+                </span>
                 <Button variant="outline" onClick={handleLogout}>Выйти</Button>
               </>
             ) : (
@@ -94,8 +98,16 @@ export default function Header() {
           <section className="site-header__dialog" role="dialog" aria-modal="true" aria-labelledby="account-title" onClick={(event) => event.stopPropagation()}>
             <button type="button" className="site-header__dialog-close" aria-label="Закрыть" onClick={() => setDialog("")}>×</button>
             <h2 id="account-title" className="text-2xl font-semibold">{dialog === "register" ? "Регистрация" : "Авторизация"}</h2>
-            <p className="site-header__dialog-copy">{dialog === "register" ? "Аккаунт будет сохранён в этом браузере." : "Введите данные аккаунта, сохранённого в этом браузере."}</p>
+            <p className="site-header__dialog-copy">{dialog === "register" ? "Укажите имя и фамилию — они будут отображаться в шапке после входа." : "Введите данные аккаунта, сохранённого в этом браузере."}</p>
             <form className="mt-5 grid gap-3" onSubmit={handleAccountSubmit}>
+              {dialog === "register" && <>
+                <label className="grid gap-1 text-sm text-stone-300" htmlFor="account-first-name">Имя
+                  <input id="account-first-name" name="firstName" className="rounded-lg border border-stone-700 bg-stone-900 px-3 py-2 text-base text-stone-100" type="text" autoComplete="given-name" minLength={2} maxLength={50} required />
+                </label>
+                <label className="grid gap-1 text-sm text-stone-300" htmlFor="account-last-name">Фамилия
+                  <input id="account-last-name" name="lastName" className="rounded-lg border border-stone-700 bg-stone-900 px-3 py-2 text-base text-stone-100" type="text" autoComplete="family-name" minLength={2} maxLength={50} required />
+                </label>
+              </>}
               <label className="grid gap-1 text-sm text-stone-300" htmlFor="account-email">Электронная почта
                 <input id="account-email" name="email" className="rounded-lg border border-stone-700 bg-stone-900 px-3 py-2 text-base text-stone-100" type="email" autoComplete="email" autoCapitalize="none" placeholder="reader@example.com" required />
               </label>
