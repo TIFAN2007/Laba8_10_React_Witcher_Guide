@@ -8,7 +8,9 @@ export default function RootLayout() {
   return (
     <div className="root-layout app-shell min-h-screen flex flex-col">
       <Header />
-      <Main><Outlet /></Main>
+      <Main>
+        <Outlet />
+      </Main>
       <Footer />
     </div>
   );

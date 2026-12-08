@@ -1,4 +1,6 @@
 .guide-card {
-  box-shadow: 0 14px 40px rgba(0, 0, 0, .12);
-  &__image { background: #11120f; }
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.12);
+  &__image {
+    background: #11120f;
+  }
 }

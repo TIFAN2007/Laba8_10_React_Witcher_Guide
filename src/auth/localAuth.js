@@ -16,12 +16,16 @@ function readAccounts() {
 }
 
 function toHex(bytes) {
-  return [...new Uint8Array(bytes)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+  return [...new Uint8Array(bytes)]
+    .map((byte) => byte.toString(16).padStart(2, "0"))
+    .join("");
 }
 
 function randomSalt() {
   if (!window.crypto?.getRandomValues || !window.crypto?.subtle) {
-    throw new Error("Для безопасного входа откройте сайт через localhost или HTTPS.");
+    throw new Error(
+      "Для безопасного входа откройте сайт через localhost или HTTPS.",
+    );
   }
 
   return toHex(window.crypto.getRandomValues(new Uint8Array(16)));
@@ -29,7 +33,9 @@ function randomSalt() {
 
 async function hashPassword(password, salt) {
   if (!window.crypto?.subtle) {
-    throw new Error("Для безопасного входа откройте сайт через localhost или HTTPS.");
+    throw new Error(
+      "Для безопасного входа откройте сайт через localhost или HTTPS.",
+    );
   }
 
   const key = await window.crypto.subtle.importKey(
@@ -40,7 +46,12 @@ async function hashPassword(password, salt) {
     ["deriveBits"],
   );
   const result = await window.crypto.subtle.deriveBits(
-    { name: "PBKDF2", salt: new TextEncoder().encode(salt), iterations: HASH_ITERATIONS, hash: "SHA-256" },
+    {
+      name: "PBKDF2",
+      salt: new TextEncoder().encode(salt),
+      iterations: HASH_ITERATIONS,
+      hash: "SHA-256",
+    },
     key,
     256,
   );
@@ -77,7 +88,10 @@ export async function register(firstName, lastName, email, password) {
     salt,
     passwordHash: await hashPassword(password, salt),
   };
-  window.localStorage.setItem(ACCOUNTS_KEY, JSON.stringify([...accounts, account]));
+  window.localStorage.setItem(
+    ACCOUNTS_KEY,
+    JSON.stringify([...accounts, account]),
+  );
   window.localStorage.setItem(SESSION_KEY, normalizedEmail);
   return account;
 }
@@ -88,7 +102,8 @@ export async function login(email, password) {
   if (!account) throw new Error("Неверная почта или пароль.");
 
   const passwordHash = await hashPassword(password, account.salt);
-  if (passwordHash !== account.passwordHash) throw new Error("Неверная почта или пароль.");
+  if (passwordHash !== account.passwordHash)
+    throw new Error("Неверная почта или пароль.");
 
   window.localStorage.setItem(SESSION_KEY, normalizedEmail);
   return account;
@@ -105,7 +120,11 @@ export function updateAccountName(email, firstName, lastName) {
   const index = accounts.findIndex((account) => account.email === email);
   if (index === -1) throw new Error("Аккаунт не найден. Войдите снова.");
 
-  const updatedAccount = { ...accounts[index], firstName: normalizedFirstName, lastName: normalizedLastName };
+  const updatedAccount = {
+    ...accounts[index],
+    firstName: normalizedFirstName,
+    lastName: normalizedLastName,
+  };
   accounts[index] = updatedAccount;
   window.localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
   return updatedAccount;
@@ -117,8 +136,11 @@ export function logout() {
 
 export function deleteAccount(email) {
   const accounts = readAccounts();
-  const remainingAccounts = accounts.filter((account) => account.email !== email);
-  if (remainingAccounts.length === accounts.length) throw new Error("Аккаунт не найден.");
+  const remainingAccounts = accounts.filter(
+    (account) => account.email !== email,
+  );
+  if (remainingAccounts.length === accounts.length)
+    throw new Error("Аккаунт не найден.");
 
   window.localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(remainingAccounts));
   if (window.localStorage.getItem(SESSION_KEY) === email) {

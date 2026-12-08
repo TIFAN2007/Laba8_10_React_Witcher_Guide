@@ -1,12 +1,28 @@
 .site-logo {
   display: inline-flex;
   align-items: center;
-  gap: .75rem;
+  gap: 0.75rem;
   color: #f5f5f4;
   font-weight: 600;
-  letter-spacing: .04em;
+  letter-spacing: 0.04em;
 
-  &__mark { display: grid; width: 2.5rem; height: 2.5rem; place-items: center; border: 1px solid #e8c98699; border-radius: 50%; color: #e8c986; font-size: 1.15rem; }
-  &__text { line-height: 1.2; }
-  &__text span { color: #a8a29e; font-size: .65rem; font-weight: 400; letter-spacing: .22em; }
+  &__mark {
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    border: 1px solid #e8c98699;
+    border-radius: 50%;
+    color: #e8c986;
+    font-size: 1.15rem;
+  }
+  &__text {
+    line-height: 1.2;
+  }
+  &__text span {
+    color: #a8a29e;
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+  }
 }

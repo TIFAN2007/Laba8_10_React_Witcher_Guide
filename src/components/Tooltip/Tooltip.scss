@@ -1,3 +1,5 @@
 .ui-tooltip {
-  &__text { transition: opacity .16s ease; }
+  &__text {
+    transition: opacity 0.16s ease;
+  }
 }

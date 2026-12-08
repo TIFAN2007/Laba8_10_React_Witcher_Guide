@@ -6,12 +6,59 @@
   background: linear-gradient(120deg, #1d1e19, #121310 60%);
   box-shadow: 0 24px 70px #0004;
 
-  &__visual { display: grid; min-height: 20rem; place-items: center; padding: 2rem; background: radial-gradient(ellipse at center, #44402d 0, #181914 68%); }
-  &__cover { width: min(100%, 16rem); aspect-ratio: 2 / 3; object-fit: cover; border: 1px solid #ffffff25; border-radius: .4rem; box-shadow: 0 22px 50px #0009; animation: cover-appear .35s ease both; }
-  &__content { display: flex; flex-direction: column; justify-content: center; padding: 2rem; }
-  &__dot { width: .55rem; height: .55rem; border-radius: 999px; background: #625e51; transition: background .2s, transform .2s; }
-  &__dot.is-active { transform: scale(1.25); background: #e8c986; }
-  @media (min-width: 768px) { grid-template-columns: .85fr 1.15fr; &__visual { min-height: 28rem; } &__content { padding: 3rem; } }
+  &__visual {
+    display: grid;
+    min-height: 20rem;
+    place-items: center;
+    padding: 2rem;
+    background: radial-gradient(ellipse at center, #44402d 0, #181914 68%);
+  }
+  &__cover {
+    width: min(100%, 16rem);
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border: 1px solid #ffffff25;
+    border-radius: 0.4rem;
+    box-shadow: 0 22px 50px #0009;
+    animation: cover-appear 0.35s ease both;
+  }
+  &__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2rem;
+  }
+  &__dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 999px;
+    background: #625e51;
+    transition:
+      background 0.2s,
+      transform 0.2s;
+  }
+  &__dot.is-active {
+    transform: scale(1.25);
+    background: #e8c986;
+  }
+  @media (min-width: 768px) {
+    grid-template-columns: 0.85fr 1.15fr;
+    &__visual {
+      min-height: 28rem;
+    }
+    &__content {
+      padding: 3rem;
+    }
+  }
 }
 
-@keyframes cover-appear { from { opacity: .4; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes cover-appear {
+  from {
+    opacity: 0.4;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
